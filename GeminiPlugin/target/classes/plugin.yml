@@ -1,5 +1,15 @@
 name: GeminiPlugin
 version: 1.0
 main: com.yourname.geminiplugin.GeminiPlugin
-api-version: 1.21
-description: Gemini AI responds to !ask commands
+api-version: "1.21"
+
+commands:
+  ai:
+    description: Talk to Gemini AI
+    usage: /ai <message>
+    permission: gemini.use
+
+permissions:
+  gemini.use:
+    description: Allows use of the AI command
+    default: true
