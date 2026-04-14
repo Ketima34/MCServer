@@ -6,19 +6,20 @@ public class GeminiPlugin extends JavaPlugin {
 
     private String geminiApiKey;
 
-   @Override
-public void onEnable() {
-    saveDefaultConfig();
-    geminiApiKey = getConfig().getString("gemini-api-key", "YOUR_KEY_HERE");
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        geminiApiKey = getConfig().getString("gemini-api-key", "YOUR_KEY_HERE");
 
-    getServer().getPluginManager().registerEvents(new GeminiListener(this, geminiApiKey), this);
+        // ✅ No args — matches the actual constructor
+        getServer().getPluginManager().registerEvents(new GeminiListener(), this);
 
-    if (getCommand("ai") == null) {
-        getLogger().severe("Command 'ai' not found in plugin.yml!");
-    } else {
-        getCommand("ai").setExecutor(new AICommand());
+        if (getCommand("ai") == null) {
+            getLogger().severe("Command 'ai' not found in plugin.yml!");
+        } else {
+            getCommand("ai").setExecutor(new AICommand(this, geminiApiKey));
+        }
+
+        getLogger().info("GeminiPlugin enabled!");
     }
-
-    getLogger().info("GeminiPlugin enabled!");
-}
 }
